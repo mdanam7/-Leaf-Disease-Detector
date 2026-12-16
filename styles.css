@@ -1,0 +1,105 @@
+/* ==========================================================================
+   TomatoCare AI — Botanical Green Theme & Flexbox Layout
+   ========================================================================== */
+
+:root {
+  /* Core Botanical Palette */
+  --bg-mint-start: #e8f5e9;
+  --bg-mint-end: #d8f3dc;
+  --forest-deep: #1b4332;
+  --forest-mid: #234f3c;
+  --emerald-dark: #2d6a4f;
+  --emerald-accent: #40916c;
+  --emerald-bright: #52b788;
+  --mint-soft: #b7e4c7;
+  --mint-pale: #edf8f1;
+
+  /* Glassmorphism & Surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(45, 106, 79, 0.16);
+  --shadow-green: 0 18px 45px -16px rgba(27, 67, 50, 0.18),
+    0 4px 14px -4px rgba(45, 106, 79, 0.1);
+  --shadow-green-hover: 0 22px 52px -16px rgba(27, 67, 50, 0.24),
+    0 6px 18px -4px rgba(45, 106, 79, 0.14);
+
+  /* Typography */
+  --text-primary: #12291f;
+  --text-secondary: #3b594a;
+  --text-muted: #5c7a6b;
+
+  /* Status Colors */
+  --healthy-bg: #dcfce7;
+  --healthy-text: #166534;
+  --healthy-border: #86efac;
+
+  --alert-bg: linear-gradient(135deg, #fff1f2 0%, #fef3c7 100%);
+  --alert-solid-bg: #fee2e2;
+  --alert-text: #9f1239;
+  --alert-accent: #d97706;
+  --alert-border: #fda4af;
+
+  /* Radii & Spacing */
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  --transition-smooth: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-primary);
+  background: linear-gradient(145deg, var(--bg-mint-start) 0%, #e1f6e5 48%, var(--bg-mint-end) 100%);
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.55;
+}
+
+/* Ambient Botanical Background Orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: rgba(82, 183, 136, 0.24);
+}
+
+.bg-orb-2 {
+  width: 480px;
+  height: 480px;
+  bottom: -160px;
+  right: -120px;
+  background: rgba(45, 106, 79, 0.16);
+}
+
+/* Main App Shell */
+.app-shell {
+  position: relative;
+  z-index: 1;
