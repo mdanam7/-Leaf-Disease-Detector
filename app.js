@@ -92,12 +92,7 @@ function syncSpaceStatusUI() {
     elements.endpointLabel.textContent = "Set Space URL";
   } else {
     elements.spaceStatusDot.classList.add("connected");
-    try {
-      const parsed = new URL(activeUrl);
-      elements.endpointLabel.textContent = parsed.hostname;
-    } catch {
-      elements.endpointLabel.textContent = "Space Configured";
-    }
+    elements.endpointLabel.textContent = "Backend model run on Hugging Space";
   }
 }
 
