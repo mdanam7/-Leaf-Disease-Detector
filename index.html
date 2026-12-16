@@ -177,3 +177,72 @@
                 <svg viewBox="0 0 20 20" fill="currentColor" class="icon-xs" aria-hidden="true">
                   <path
                     fill-rule="evenodd"
+                    d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                Use Camera
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Image Preview & Scanning Overlay -->
+        <div id="previewContainer" class="preview-container hidden">
+          <div class="preview-frame">
+            <img id="previewImage" src="" alt="Uploaded tomato leaf preview" />
+
+            <!-- Green Scanning Animation Overlay -->
+            <div id="scanOverlay" class="scan-overlay hidden" aria-hidden="true">
+              <div class="scan-grid"></div>
+              <div class="scan-beam"></div>
+              <div class="scan-status-pill">
+                <span class="pulse-ring"></span>
+                <span>Scanning leaf tissue...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-toolbar">
+            <div class="file-meta">
+              <svg viewBox="0 0 20 20" fill="currentColor" class="icon-xs text-emerald" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <span id="fileNameLabel" class="file-name">leaf-sample.jpg</span>
+              <span id="fileSizeLabel" class="file-size">0 KB</span>
+            </div>
+
+            <button type="button" id="changeImageBtn" class="btn btn-outline btn-sm">
+              Change Image
+            </button>
+          </div>
+        </div>
+
+        <!-- Error / Wake-up Banner -->
+        <div id="errorBanner" class="alert-box hidden" role="alert" aria-live="polite">
+          <div class="alert-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <div class="alert-content">
+            <strong id="errorTitle">Notice</strong>
+            <p id="errorMessage"></p>
+          </div>
+        </div>
+
+        <!-- Primary Action Button -->
+        <div class="analyze-action-wrap">
+          <button type="button" id="analyzeBtn" class="btn btn-primary btn-lg">
+            <span class="btn-content" id="analyzeBtnContent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm" aria-hidden="true">
+                <path
+                  stroke-linecap="round"
