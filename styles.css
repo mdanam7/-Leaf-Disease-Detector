@@ -286,3 +286,133 @@ body {
   flex-direction: column;
   gap: 10px;
 }
+
+.endpoint-form-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.endpoint-hint {
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.endpoint-hint code {
+  background: var(--mint-pale);
+  color: var(--emerald-dark);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.endpoint-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.endpoint-input-row input {
+  flex: 1 1 280px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(45, 106, 79, 0.25);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.endpoint-input-row input:focus {
+  outline: none;
+  border-color: var(--emerald-accent);
+  box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.18);
+}
+
+/* ==========================================================================
+   Main Flexbox Two-Column Dashboard
+   ========================================================================== */
+.dashboard-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 24px;
+  flex: 1;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-green);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: box-shadow var(--transition-smooth);
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-green-hover);
+}
+
+.panel-upload {
+  flex: 1 1 44%;
+  min-width: 310px;
+}
+
+.panel-results {
+  flex: 1 1 56%;
+  min-width: 330px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.12);
+}
+
+.panel-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emerald-accent);
+  margin-bottom: 3px;
+}
+
+.panel-header h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+  line-height: 1.2;
+}
+
+.format-badge,
+.timestamp-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--emerald-dark);
+  background: var(--mint-pale);
+  border: 1px solid rgba(64, 145, 108, 0.25);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Buttons
