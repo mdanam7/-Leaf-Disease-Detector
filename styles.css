@@ -639,3 +639,685 @@ body {
   position: absolute;
   inset: 0;
   background-image: linear-gradient(rgba(116, 198, 157, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 198, 157, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #74c69d, #d8f3dc, #74c69d, transparent);
+  box-shadow: 0 0 18px 5px rgba(82, 183, 136, 0.8);
+  animation: scanSweep 1.8s ease-in-out infinite;
+}
+
+@keyframes scanSweep {
+  0% {
+    top: 4%;
+    opacity: 0.85;
+  }
+  50% {
+    top: 92%;
+    opacity: 1;
+  }
+  100% {
+    top: 4%;
+    opacity: 0.85;
+  }
+}
+
+.scan-status-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(27, 67, 50, 0.92);
+  color: #ecfdf5;
+  border: 1px solid rgba(149, 213, 178, 0.45);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.pulse-ring {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #52b788;
+  animation: ringPulse 1.2s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(82, 183, 136, 0);
+  }
+}
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--mint-pale);
+  border: 1px solid rgba(64, 145, 108, 0.2);
+}
+
+.file-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.file-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--forest-deep);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-size {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Error / Wake-up Alert Box */
+.alert-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  animation: fadeInSlide 0.28s ease-out;
+}
+
+.alert-box.is-warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.alert-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.87rem;
+}
+
+.alert-content strong {
+  font-weight: 700;
+}
+
+/* Analyze Button & Spinner */
+.analyze-action-wrap {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-content,
+.btn-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scan-tip {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Right Panel: Idle State & Diagnosis Dashboard
+   ========================================================================== */
+.idle-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px 4px;
+  flex: 1;
+}
+
+.idle-botanical-badge svg {
+  width: 64px;
+  height: 64px;
+}
+
+.idle-state h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.38rem;
+  color: var(--forest-deep);
+}
+
+.idle-description {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+.idle-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.idle-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(64, 145, 108, 0.16);
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--forest-deep);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.idle-step-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--forest-deep);
+}
+
+.idle-step-item p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.supported-classes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.supported-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--emerald-dark);
+}
+
+.class-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.class-chips span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--emerald-dark);
+  background: var(--mint-pale);
+  border: 1px solid rgba(64, 145, 108, 0.22);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Result Card Fade-In Animation */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.result-card.is-visible {
+  animation: fadeInSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.badge-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.status-badge.status-healthy {
+  background: var(--healthy-bg);
+  color: var(--healthy-text);
+  border: 1px solid var(--healthy-border);
+}
+
+.status-badge.status-healthy .badge-dot {
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+}
+
+.status-badge.status-disease {
+  background: var(--alert-bg);
+  color: var(--alert-text);
+  border: 1px solid var(--alert-border);
+}
+
+.status-badge.status-disease .badge-dot {
+  background: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+}
+
+.type-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(45, 106, 79, 0.18);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+/* Main Prediction Box */
+.main-result-box {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(64, 145, 108, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.main-result-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.result-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.disease-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  color: var(--forest-deep);
+  line-height: 1.15;
+}
+
+.confidence-readout {
+  display: flex;
+  align-items: center;
+}
+
+.confidence-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  background: var(--mint-pale);
+  border: 1px solid rgba(64, 145, 108, 0.28);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+/* Progress Bars (Animated Fill) */
+.progress-track {
+  width: 100%;
+  background: #e6f2eb;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.progress-track-lg {
+  height: 13px;
+}
+
+.progress-track-sm {
+  height: 9px;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-fill-primary {
+  background: linear-gradient(90deg, var(--emerald-accent) 0%, var(--emerald-dark) 55%, var(--forest-deep) 100%);
+}
+
+.progress-fill-secondary {
+  background: linear-gradient(90deg, #74c69d 0%, var(--emerald-accent) 100%);
+}
+
+.progress-fill-tertiary {
+  background: linear-gradient(90deg, #b7e4c7 0%, #52b788 100%);
+}
+
+/* Top 3 Probabilities Section */
+.top3-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(64, 145, 108, 0.16);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+
+.section-subheader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-subheader h4 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--forest-deep);
+}
+
+.section-subheader span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.top3-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.top3-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.top3-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.87rem;
+}
+
+.top3-class {
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rank-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--emerald-dark);
+  background: var(--bg-mint-end);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.top3-pct {
+  font-weight: 800;
+  color: var(--emerald-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smart Care & Treatment Box */
+.treatment-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(155deg, rgba(237, 248, 241, 0.95) 0%, rgba(255, 255, 255, 0.94) 100%);
+  border: 1px solid rgba(45, 106, 79, 0.22);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+
+.treatment-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.treatment-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--forest-deep);
+  color: #d8f3dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.treatment-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.treatment-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emerald-accent);
+}
+
+.treatment-header h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--forest-deep);
+}
+
+.treatment-summary {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.treatment-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.treatment-card {
+  flex: 1 1 220px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(64, 145, 108, 0.16);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.treatment-card h5 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--emerald-dark);
+}
+
+.advice-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.advice-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.advice-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald-accent);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.app-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding-top: 4px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile & Tablet)
+   ========================================================================== */
+@media (max-width: 920px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .panel-upload,
+  .panel-results {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 14px 14px 28px;
+    gap: 14px;
+  }
+
+  .app-header {
+    padding: 14px 16px;
+    border-radius: var(--radius-lg);
+  }
+
+  .glass-card {
+    padding: 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .drop-zone {
+    padding: 28px 16px;
+  }
+
+  .preview-frame {
+    height: 230px;
+  }
+
+  .treatment-grid {
+    flex-direction: column;
+  }
+}
