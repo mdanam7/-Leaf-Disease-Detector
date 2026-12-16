@@ -15,7 +15,7 @@ A dynamic, modern, botanical green-themed web application built with clean HTML,
 
 ## Setup
 
-1. Replace `https://YOUR_HUGGINGFACE_SPACE_URL` in `app.js` (or enter your Space URL via the **Set Space URL** button in the app header).
+1. The Gradio Space URL is preconfigured in `app.js` (you can optionally override it via the top-right toggle button in the app header).
 2. Serve locally over HTTP (required for ES modules):
    ```bash
    python -m http.server 8000

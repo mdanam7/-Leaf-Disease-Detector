@@ -2,10 +2,9 @@ import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.m
 import { getTreatmentInfo } from "./treatments.js";
 
 /**
- * Default Hugging Face Space URL.
- * Replace YOUR_HUGGINGFACE_SPACE_URL below or configure it in the top-right UI drawer.
+ * Default Hugging Face Space URL (hardcoded so users never have to enter it manually).
  */
-const DEFAULT_SPACE_URL = "https://YOUR_HUGGINGFACE_SPACE_URL";
+const DEFAULT_SPACE_URL = "https://nahid1332020-tomato-disease-detectorr.hf.space";
 const STORAGE_KEY_URL = "tomatocare_hf_space_url";
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const ALLOWED_EXTENSIONS = /\.(jpe?g|png|webp)$/i;
@@ -76,7 +75,10 @@ const elements = {
    ========================================================================== */
 function getActiveSpaceUrl() {
   const saved = localStorage.getItem(STORAGE_KEY_URL);
-  return (saved && saved.trim()) || DEFAULT_SPACE_URL;
+  if (saved && saved.trim() && !isPlaceholderUrl(saved.trim())) {
+    return saved.trim();
+  }
+  return DEFAULT_SPACE_URL;
 }
 
 function isPlaceholderUrl(url) {
