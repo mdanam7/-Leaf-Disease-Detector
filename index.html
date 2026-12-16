@@ -172,7 +172,7 @@
                 type="button"
                 id="cameraBtn"
                 class="btn btn-outline btn-sm"
-                aria-label="Take photo with mobile camera"
+                aria-label="Take photo with camera"
               >
                 <svg viewBox="0 0 20 20" fill="currentColor" class="icon-xs" aria-hidden="true">
                   <path
@@ -184,6 +184,41 @@
                 Use Camera
               </button>
             </div>
+          </div>
+        </div>
+
+        <!-- Live Camera Capture View -->
+        <div id="cameraContainer" class="camera-container hidden">
+          <div class="preview-frame camera-frame">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="camera-hud" aria-hidden="true">
+              <span class="camera-live-pill">
+                <span class="pulse-ring"></span>
+                <span>Live Camera</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="camera-toolbar">
+            <button type="button" id="capturePhotoBtn" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 20 20" fill="currentColor" class="icon-xs" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              Capture Photo
+            </button>
+            <button type="button" id="switchCameraBtn" class="btn btn-outline btn-sm hidden" title="Switch camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-xs" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Switch
+            </button>
+            <button type="button" id="closeCameraBtn" class="btn btn-ghost btn-sm">
+              Cancel
+            </button>
           </div>
         </div>
 
@@ -216,9 +251,21 @@
               <span id="fileSizeLabel" class="file-size">0 KB</span>
             </div>
 
-            <button type="button" id="changeImageBtn" class="btn btn-outline btn-sm">
-              Change Image
-            </button>
+            <div class="preview-toolbar-actions">
+              <button type="button" id="retakeCameraBtn" class="btn btn-outline btn-sm" title="Capture with camera">
+                <svg viewBox="0 0 20 20" fill="currentColor" class="icon-xs" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                Camera
+              </button>
+              <button type="button" id="changeImageBtn" class="btn btn-outline btn-sm">
+                Change Image
+              </button>
+            </div>
           </div>
         </div>
 
@@ -301,7 +348,7 @@
               <span class="step-num">1</span>
               <div>
                 <strong>Upload Leaf Photo</strong>
-                <p>Supports JPG, PNG, WEBP, or mobile camera capture.</p>
+                <p>Supports JPG, PNG, WEBP, or live camera capture.</p>
               </div>
             </div>
             <div class="idle-step-item">

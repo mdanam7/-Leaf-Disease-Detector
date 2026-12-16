@@ -20,6 +20,11 @@ let selectedFile = null;
 let previewObjectUrl = null;
 let isAnalyzing = false;
 
+// Active live camera stream state
+let activeCameraStream = null;
+let videoDevices = [];
+let currentDeviceIndex = 0;
+
 // DOM Elements
 const elements = {
   endpointToggleBtn: document.getElementById("endpointToggleBtn"),
@@ -35,11 +40,18 @@ const elements = {
   cameraBtn: document.getElementById("cameraBtn"),
   dropZone: document.getElementById("dropZone"),
 
+  cameraContainer: document.getElementById("cameraContainer"),
+  cameraVideo: document.getElementById("cameraVideo"),
+  capturePhotoBtn: document.getElementById("capturePhotoBtn"),
+  switchCameraBtn: document.getElementById("switchCameraBtn"),
+  closeCameraBtn: document.getElementById("closeCameraBtn"),
+
   previewContainer: document.getElementById("previewContainer"),
   previewImage: document.getElementById("previewImage"),
   scanOverlay: document.getElementById("scanOverlay"),
   fileNameLabel: document.getElementById("fileNameLabel"),
   fileSizeLabel: document.getElementById("fileSizeLabel"),
+  retakeCameraBtn: document.getElementById("retakeCameraBtn"),
   changeImageBtn: document.getElementById("changeImageBtn"),
 
   errorBanner: document.getElementById("errorBanner"),
@@ -167,20 +179,183 @@ function handleSelectedFile(file) {
   elements.fileSizeLabel.textContent = formatFileSize(file.size);
 
   elements.dropZone.classList.add("hidden");
+  elements.cameraContainer.classList.add("hidden");
   elements.previewContainer.classList.remove("hidden");
 }
 
 function triggerFilePicker() {
   if (isAnalyzing) return;
+  stopCameraStream();
+  elements.cameraContainer.classList.add("hidden");
   elements.fileInput.value = "";
   elements.fileInput.click();
 }
 
-function triggerCameraPicker(event) {
-  event.stopPropagation();
+function stopCameraStream() {
+  if (activeCameraStream) {
+    for (const track of activeCameraStream.getTracks()) {
+      track.stop();
+    }
+    activeCameraStream = null;
+  }
+  if (elements.cameraVideo) {
+    elements.cameraVideo.srcObject = null;
+  }
+}
+
+async function startCameraStream(deviceId = null) {
+  stopCameraStream();
+
+  const constraints = deviceId
+    ? { video: { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }
+    : { video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false };
+
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia(constraints);
+  } catch (err) {
+    if (err?.name === "OverconstrainedError" || err?.name === "ConstraintNotSatisfiedError") {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    } else {
+      throw err;
+    }
+  }
+
+  activeCameraStream = stream;
+  elements.cameraVideo.srcObject = stream;
+  await elements.cameraVideo.play();
+
+  // Refresh video input list after permission is granted so Switch works cleanly
+  if (navigator.mediaDevices.enumerateDevices) {
+    const allDevices = await navigator.mediaDevices.enumerateDevices();
+    videoDevices = allDevices.filter((d) => d.kind === "videoinput");
+    const activeTrack = stream.getVideoTracks()[0];
+    const activeDeviceId = activeTrack?.getSettings?.().deviceId;
+    if (activeDeviceId) {
+      const idx = videoDevices.findIndex((d) => d.deviceId === activeDeviceId);
+      if (idx !== -1) currentDeviceIndex = idx;
+    }
+    elements.switchCameraBtn.classList.toggle("hidden", videoDevices.length <= 1);
+  }
+
+  elements.dropZone.classList.add("hidden");
+  elements.previewContainer.classList.add("hidden");
+  elements.cameraContainer.classList.remove("hidden");
+}
+
+function classifyCameraError(error) {
+  const name = error?.name || "";
+  if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+    return {
+      title: "Camera Permission Blocked",
+      message:
+        "Please allow camera access in your browser address bar and click Use Camera again, or use Choose File to upload a photo.",
+      variant: "warning"
+    };
+  }
+  if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+    return {
+      title: "No Camera Found",
+      message:
+        "No webcam or camera device was detected on this device. Please use Choose File to upload a leaf photo.",
+      variant: "error"
+    };
+  }
+  if (name === "NotReadableError" || name === "TrackStartError") {
+    return {
+      title: "Camera Already In Use",
+      message:
+        "Your camera appears to be used by another application or browser tab. Close it and try again.",
+      variant: "warning"
+    };
+  }
+  return {
+    title: "Could Not Open Camera",
+    message:
+      error?.message || "Unable to start live camera capture. Please try Choose File instead.",
+    variant: "error"
+  };
+}
+
+async function triggerCameraPicker(event) {
+  event?.stopPropagation();
   if (isAnalyzing) return;
-  elements.cameraInput.value = "";
-  elements.cameraInput.click();
+  clearAlert();
+
+  if (!navigator.mediaDevices?.getUserMedia) {
+    if (window.isSecureContext === false) {
+      showAlert(
+        "HTTPS Required for Live Camera",
+        "Browser security only allows live camera access over HTTPS or localhost. Please open the HTTPS site or use Choose File.",
+        "warning"
+      );
+      return;
+    }
+    // Fallback for legacy mobile webviews without getUserMedia
+    elements.cameraInput.value = "";
+    elements.cameraInput.click();
+    return;
+  }
+
+  try {
+    await startCameraStream();
+  } catch (error) {
+    stopCameraStream();
+    const friendly = classifyCameraError(error);
+    showAlert(friendly.title, friendly.message, friendly.variant);
+  }
+}
+
+async function switchCamera() {
+  if (videoDevices.length <= 1) return;
+  currentDeviceIndex = (currentDeviceIndex + 1) % videoDevices.length;
+  try {
+    await startCameraStream(videoDevices[currentDeviceIndex].deviceId);
+  } catch (error) {
+    const friendly = classifyCameraError(error);
+    showAlert(friendly.title, friendly.message, friendly.variant);
+  }
+}
+
+function closeCameraView() {
+  stopCameraStream();
+  elements.cameraContainer.classList.add("hidden");
+  if (selectedFile && previewObjectUrl) {
+    elements.previewContainer.classList.remove("hidden");
+  } else {
+    elements.dropZone.classList.remove("hidden");
+  }
+}
+
+function captureCameraPhoto() {
+  const video = elements.cameraVideo;
+  if (!video || !video.videoWidth || !video.videoHeight) {
+    showAlert("Camera Not Ready", "Wait a moment for the camera video feed to load, then click Capture Photo.", "warning");
+    return;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  canvas.toBlob(
+    (blob) => {
+      if (!blob) {
+        showAlert("Capture Failed", "Could not capture a photo from the camera stream. Please try again.", "error");
+        return;
+      }
+      const file = new File([blob], `camera-leaf-${Date.now()}.jpg`, {
+        type: "image/jpeg",
+        lastModified: Date.now()
+      });
+      stopCameraStream();
+      handleSelectedFile(file);
+    },
+    "image/jpeg",
+    0.92
+  );
 }
 
 /* ==========================================================================
@@ -190,6 +365,7 @@ function setScanningState(active) {
   isAnalyzing = active;
   elements.analyzeBtn.disabled = active;
   elements.changeImageBtn.disabled = active;
+  elements.retakeCameraBtn.disabled = active;
 
   if (active) {
     elements.analyzeBtnContent.classList.add("hidden");
@@ -293,12 +469,17 @@ async function analyzeLeafDisease() {
   clearAlert();
 
   if (!selectedFile) {
+    const isCameraOpen = !elements.cameraContainer.classList.contains("hidden");
     showAlert(
-      "No Leaf Image Selected",
-      "Please drag and drop a tomato leaf photo or click the upload box before clicking Analyze Leaf Disease.",
+      isCameraOpen ? "Capture Leaf Photo First" : "No Leaf Image Selected",
+      isCameraOpen
+        ? "Click Capture Photo below the live camera preview before clicking Analyze Leaf Disease."
+        : "Please drag and drop a tomato leaf photo or click the upload box before clicking Analyze Leaf Disease.",
       "warning"
     );
-    elements.dropZone.focus();
+    if (!isCameraOpen) {
+      elements.dropZone.focus();
+    }
     return;
   }
 
@@ -509,6 +690,7 @@ function bindEvents() {
   // Click / Keyboard to open file picker
   elements.dropZone.addEventListener("click", triggerFilePicker);
   elements.dropZone.addEventListener("keydown", (event) => {
+    if (event.target !== elements.dropZone) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       triggerFilePicker();
@@ -516,7 +698,13 @@ function bindEvents() {
   });
 
   elements.cameraBtn.addEventListener("click", triggerCameraPicker);
+  elements.retakeCameraBtn.addEventListener("click", triggerCameraPicker);
+  elements.capturePhotoBtn.addEventListener("click", captureCameraPhoto);
+  elements.switchCameraBtn.addEventListener("click", switchCamera);
+  elements.closeCameraBtn.addEventListener("click", closeCameraView);
   elements.changeImageBtn.addEventListener("click", triggerFilePicker);
+
+  window.addEventListener("pagehide", stopCameraStream);
 
   elements.fileInput.addEventListener("change", (event) => {
     const file = event.target.files?.[0];
